@@ -2228,7 +2228,7 @@ function loop(now){
   if(jumpH>0||jumpV>0){jumpV-=22*dt;jumpH+=jumpV*dt;if(jumpH<=0){jumpH=0;jumpV=0;SFX.land();}}
   if(!panelOpen&&!spin&&!bow){if(keys["w"]||keys["arrowup"])iz+=1;if(keys["s"]||keys["arrowdown"])iz-=1;if(keys["a"]||keys["arrowleft"])ix-=1;if(keys["d"]||keys["arrowright"])ix+=1;ix+=jv.x;iz-=jv.y;}
   const L=Math.hypot(ix,iz);
-  if(L>0.05){const running=keys["shift"]||runOn;const sp=(running?17:9.5)*Math.min(1,L);const fx=-Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=-Math.sin(yaw);
+  if(L>0.05){const running=keys["shift"]||runOn;const sp=(running?25:15)*Math.min(1,L);const fx=-Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=-Math.sin(yaw);
     let vx=(fx*iz+rx*ix)/Math.max(1,L),vz=(fz*iz+rz*ix)/Math.max(1,L);
     let nx=player.position.x+vx*sp*dt,nz=player.position.z+vz*sp*dt;
     colliders.forEach(c=>{const dx=nx-c.x,dz=nz-c.z,d=Math.hypot(dx,dz),m=c.r+0.35;if(d<m&&d>0.0001){nx=c.x+dx/d*m;nz=c.z+dz/d*m;}});
