@@ -1601,8 +1601,7 @@ function banTex(ch,dye){return inkTex(256,576,(c,w,hh)=>{c.fillStyle=dye||"#e3d8
     const W=DEP+3.3,RH=1.85;A(roofGeo(L+1.5,W,RH),TILE,xc,yT+0.02,zc);
     A(BX(0.4,0.32,L+1.1),RIDGE,xc,yT+RH-0.02,zc);A(BX(0.44,0.09,L+1.1),PL,xc,yT+RH-0.22,zc);for(const e of[-1,1])A(BX(0.46,0.42,0.3),RIDGE,xc,yT+RH+0.1,zc+e*(L/2+0.5));
     for(let z=z0-0.6;z<=z0+L+0.6;z+=0.42)for(const e of[-1,1])A(CY(0.055,0.055,0.9,6),WD2,xc+e*(W/2-0.25),yT-0.02,z,0,0,Math.PI/2);
-    for(let z=z0+0.6;z<z0+L;z+=2.0)colliders.push({x:s*(FR+2.15),z,r:2.2});colliders.push({x:s*(FR+2.15),z:z0+L-0.6,r:2.2});
-    mapItems.push({k:"r",x0:s>0?FR-0.3:-(FR+DEP+0.3),x1:s>0?FR+DEP+0.3:-(FR-0.3),z0,z1:z0+L,c:"#5b5f66"});}
+    box(s>0?FR-0.15:-(FR+DEP+0.3),s>0?FR+DEP+0.3:-(FR-0.15),z0-0.3,z0+L+0.3,"#5b5f66");}
   const X=(s,d)=>s*(FR+d),yF=Y0+PB+0.06;
   function signboard(s,zc,txt){const tx=hyeonpanTex(txt),face=new THREE.MeshStandardMaterial({map:tx,roughness:.7});const mats=[WD,WD,WD,WD,WD,WD];mats[s<0?0:1]=face;
     const b=mesh(BX(0.08,0.52,1.62),mats,s*(FR-0.17),Y0+PB+2.6,zc);b.castShadow=false;}
