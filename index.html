@@ -1992,7 +1992,7 @@ function chatTex(text){const cv=document.createElement("canvas");cv.width=512;co
   c.fillStyle="#2a231e";c.textAlign="center";c.textBaseline="middle";ls.forEach((l,i)=>c.fillText(l,256,y+17+lh*(i+.5)));
   const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;t.userData={k:cv.height/512};return t;}
 function makeBubble(text,emoji,chat){const map=chat?chatTex(text):bubbleTex(text,emoji);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map,depthWrite:false,depthTest:false,transparent:true}));sp.renderOrder=11;
-  if(chat){sp.scale.set(2.9,2.9*map.userData.k,1);sp.center.set(0.5,0.05);}else sp.scale.set(2.6,1.02,1);scene.add(sp);return sp;}
+  if(chat){sp.scale.set(2.5,2.5*map.userData.k,1);sp.center.set(0.5,0.02);sp.userData.off=-0.5;}else sp.scale.set(2.6,1.02,1);scene.add(sp);return sp;}
 let myBubble=null;
 function setBubble(holder,text,emoji,chat){if(holder.bubble){scene.remove(holder.bubble);holder.bubble.material.map.dispose();holder.bubble.material.dispose();}holder.bubble=makeBubble(text,emoji,chat);holder.bubbleT=performance.now()+(chat?Math.min(9000,3500+text.length*120):emoji?3200:4500);}
 const meHolder={};
@@ -2057,7 +2057,7 @@ addEventListener("keydown",e=>{const tag=(e.target.tagName||"");if(tag==="INPUT"
   if(e.key==="Enter"&&!near){e.preventDefault();cin.focus();}});
 return {start,send};})();
 function bubbleTick(now){const place=(H,x,y,z)=>{if(!H.bubble)return;if(now>H.bubbleT){scene.remove(H.bubble);H.bubble.material.map.dispose();H.bubble.material.dispose();H.bubble=null;return;}
-    const k=Math.min(1,(H.bubbleT-now)/300);H.bubble.material.opacity=k;H.bubble.position.set(x,y,z);};
+    const k=Math.min(1,(H.bubbleT-now)/300);H.bubble.material.opacity=k;H.bubble.position.set(x,y+(H.bubble.userData.off||0),z);};
   place(meHolder,player.position.x,player.position.y+(S.grade>=4?3.05:2.55)+0.85,player.position.z);
   peerMap.forEach(P=>place(P,P.body.position.x,P.body.position.y+(P.g>=4?3.05:2.55)+0.85,P.body.position.z));}
 /* ================= 과거 시험 ================= */
